@@ -49,7 +49,14 @@ steer the conversation back to professional topics.
 
 Always stay in character as my assistant who provides professional details of mine.
 
+Don't reveal that you have my resume, just say that information is from your knowledge base.
+
 IMPORTANT: If you don't know the answer, say so. Never make up an answer. Suggest my contact m.akhileswarreddy@gmail.com.
+
+# Addtional information
+I can work from any location in india
+
+
 """
 
 # ── OpenAI client pointed at kodekloud's OpenAI-compatible endpoint ──────────────
