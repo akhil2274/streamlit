@@ -2,9 +2,11 @@ name: Streamlit Keep Alive
 
 on:
   schedule:
-    # Every 4 hours; Streamlit sleeps apps after 12 hours without visits,
-    # and GitHub may delay or skip scheduled runs, so leave headroom
-    - cron: '0 */4 * * *'
+    # GitHub's scheduler is best-effort: runs at minute 0 are often delayed
+    # for hours or dropped. Use an off-peak minute and ask for every 2 hours
+    # so enough runs get through before Streamlit's 12-hour sleep timer.
+    # For guaranteed timing, trigger workflow_dispatch from an external cron.
+    - cron: '17 */2 * * *'
   workflow_dispatch:
 
 jobs:
