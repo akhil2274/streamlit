@@ -1,4 +1,3 @@
-import httpx
 from openai import APIError, OpenAI
 from pypdf import PdfReader
 import streamlit as st
@@ -202,8 +201,8 @@ if user_message and not limit_reached:
   with st.chat_message("assistant"):
     try:
       assistant_message = st.write_stream(stream_answer(api_messages))
-    # Network errors during streaming arrive as raw httpx errors, not APIError
-    except (APIError, httpx.HTTPError):
+    # openai 3.x also raises APIError subclasses for network errors mid-stream
+    except APIError:
       assistant_message = None
     if not assistant_message or not assistant_message.strip():
       # Drop the unanswered question so it doesn't count against the limit
