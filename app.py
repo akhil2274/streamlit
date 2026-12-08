@@ -29,12 +29,6 @@ GREETING = (
     "Hi! I'm Akhil's assistant. I can tell you about Akhil's skills,"
     " experience and projects. Type a question below to get started."
 )
-STARTER_QUESTIONS = [
-    "What is Akhil's tech stack?",
-    "Summarize Akhil's work experience.",
-    "What projects has Akhil worked on?",
-    "Is Akhil open to relocation?",
-]
 
 SYSTEM_PROMPT = f"""
 You are a helpful and friendly professional assistant for Akhileswar Reddy M. ("Akhil").
@@ -94,10 +88,6 @@ def stream_answer(messages):
   for chunk in stream:
     if chunk.choices and chunk.choices[0].delta.content:
       yield chunk.choices[0].delta.content
-
-
-def ask_starter_question(question):
-  st.session_state.pending_question = question
 
 
 # ── Streamlit UI Setup ────────────────────────────────────────────────────────
@@ -163,29 +153,12 @@ if limit_reached:
       " please contact Akhil at m.akhileswarreddy@gmail.com."
   )
 
-# Read user input (typed, or a clicked starter question) before drawing the
-# starter buttons, so they are not shown while the first answer streams.
-# st.chat_input stays pinned to the bottom of the page wherever it is called.
+# Handle user input
 user_message = st.chat_input(
     "Type your question here...",
     disabled=limit_reached,
     max_chars=MAX_QUESTION_CHARS,
 )
-if not user_message:
-  user_message = st.session_state.pop("pending_question", None)
-
-# Starter questions, shown only before the first question
-if not st.session_state.messages and not user_message:
-  columns = st.columns(2)
-  for i, question in enumerate(STARTER_QUESTIONS):
-    columns[i % 2].button(
-        question,
-        key=f"starter_{i}",
-        on_click=ask_starter_question,
-        args=(question,),
-        width="stretch",
-    )
-
 if user_message and not limit_reached:
   # Append user message to state and display it
   st.session_state.messages.append({"role": "user", "content": user_message})
